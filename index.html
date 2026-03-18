@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planner App</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>✨ Planner</h2>
+        <nav>
+            <a onclick="showPage('dashboard')" class="active">Dashboard</a>
+            <a onclick="showPage('tasks')">Tasks</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <h1>Dashboard</h1>
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+                <div class="card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+                <div class="card">
+                    <h3>Today</h3>
+                    <p id="todayTasks">0</p>
+                </div>
+                <div class="card">
+                    <h3>This Week</h3>
+                    <p id="weekTasks">0</p>
+                </div>
+                <div class="card">
+                    <h3>Progress</h3>
+                    <div class="progress-bar">
+                        <div id="progressFill">0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASKS -->
+        <section id="tasks" class="page">
+            <h1>Task Manager</h1>
+
+            <!-- Task Filter Tabs -->
+            <div class="task-filters">
+                <button onclick="filterTasks('All')" class="active">All</button>
+                <button onclick="filterTasks('Today')">Today</button>
+                <button onclick="filterTasks('Upcoming')">Upcoming</button>
+                <button onclick="filterTasks('Completed')">Completed</button>
+            </div>
+
+            <div id="taskList" class="task-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- Floating Add Button -->
+    <button class="fab" onclick="openTaskModal()"><i class="fas fa-plus"></i></button>
+
+    <!-- Add/Edit Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTaskModal()">&times;</span>
+            <h2 id="modalTitle">Add Task</h2>
+            <input type="text" id="taskInput" placeholder="Task name...">
+            <input type="date" id="dateInput">
+            <select id="priorityInput">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+            <button id="saveTaskBtn" onclick="saveTask()">Save Task</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
